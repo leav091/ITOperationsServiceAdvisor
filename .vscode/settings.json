@@ -1,0 +1,11 @@
+{
+  "python.terminal.activateEnvironment": false,
+  "python-envs.terminal.autoActivationType": "off",
+  "terminal.integrated.defaultProfile.linux": "Project Bash",
+  "terminal.integrated.profiles.linux": {
+    "Project Bash": {
+      "path": "bash",
+      "args": ["--rcfile", "${workspaceFolder}/.vscode/bashrc"]
+    }
+  }
+}
