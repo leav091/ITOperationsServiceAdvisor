@@ -4,21 +4,21 @@ services:
     container_name: hm-postgres
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-it_operations}
-      POSTGRES_USER: ${POSTGRES_USER:-insurance}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-insurance123}
+      POSTGRES_USER: ${POSTGRES_USER:-it_operations}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-it_operations_dev}
     ports:
       - "${POSTGRES_PORT:-127.0.0.1:5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./postgres/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-insurance} -d ${POSTGRES_DB:-it_operations}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-it_operations} -d ${POSTGRES_DB:-it_operations}"]
       interval: 10s
       timeout: 5s
       retries: 10
     restart: unless-stopped
     networks:
-      - insurance-net
+      - it-operations-net
 
   etcd:
     image: quay.io/coreos/etcd:v3.5.13
@@ -38,7 +38,7 @@ services:
       retries: 5
     restart: unless-stopped
     networks:
-      - insurance-net
+      - it-operations-net
 
   minio:
     image: ${MINIO_IMAGE:-milvusdb/minio:RELEASE.2024-12-18T13-15-44Z}
@@ -59,7 +59,7 @@ services:
       retries: 5
     restart: unless-stopped
     networks:
-      - insurance-net
+      - it-operations-net
 
   milvus:
     image: milvusdb/milvus:v3.0.0
@@ -88,7 +88,7 @@ services:
       retries: 10
     restart: unless-stopped
     networks:
-      - insurance-net
+      - it-operations-net
   attu:
     image: zilliz/attu:v3.0.0-beta.6
     ports:
@@ -102,7 +102,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
     networks:
-      - insurance-net
+      - it-operations-net
 
 volumes:
   postgres_data:
@@ -112,5 +112,5 @@ volumes:
   attu-data:
 
 networks:
-  insurance-net:
+  it-operations-net:
     driver: bridge

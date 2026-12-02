@@ -1,7 +1,7 @@
 [project]
-name = "insurance-customer-service-agent"
+name = "it-operations-advisor"
 version = "0.1.0"
-description = "insurance-customer-service-agent"
+description = "维策 · 企业 IT 运维服务顾问"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [

@@ -1,6 +1,14 @@
 # 维策 · 企业 IT 运维服务顾问
 
-维策面向需要为办公终端、服务器和网络设备选择运维服务的企业。前端提供服务目录、顾问会话和申请流程，帮助用户比较服务范围、响应时效和参考费用。
+> 让每一次响应，都早于停摆。
+
+维策帮助企业为办公终端、服务器和网络设备选择运维服务，也提供安全巡检选项。企业可以按设备数量、响应时效和预算比较服务方案。
+
+## 业务流程
+
+1. **浏览服务目录**。按设备类别筛选，查看服务范围、适用企业和每台设备的年度参考费用。
+2. **咨询运维顾问**。登录后说明设备类型、数量、期望的响应时效和预算。在会话中查看推荐服务、方案报价和引用的服务条款。
+3. **确认方案并申请**。确认顾问给出的方案后，从对应服务项进入申请页，填写企业名称、联系人和电话。设备数量、响应等级及报价随申请保存。
 
 ## 开发进度
 
@@ -34,7 +42,7 @@ Compose 会同时启动 Milvus 所依赖的 etcd 和 MinIO。默认开发地址�
 
 PostgreSQL 在首次初始化空数据卷时执行 `deploy/postgres/init/` 中的 SQL，创建 `it_operations` schema 并写入演示数据。已有数据卷继续使用其中的数据和数据库账号。
 
-可以在本地 `deploy/.env` 中用 `POSTGRES_DB`、`POSTGRES_USER`、`POSTGRES_PASSWORD` 覆盖 PostgreSQL 配置。Compose 中的默认凭据仅供本地开发使用。
+可以在本地 `deploy/.env` 中用 `POSTGRES_DB`、`POSTGRES_USER`、`POSTGRES_PASSWORD` 覆盖 PostgreSQL 配置。新环境默认使用 `it_operations` 数据库和同名用户。复用已有数据卷时，继续使用该数据库已初始化的账号。Compose 中的默认凭据仅供本地开发使用。
 
 ### 2. 启动前端
 
@@ -66,4 +74,4 @@ uv sync --locked
 | `frontend/` | React、TypeScript、Ant Design 和 Vite 前端 |
 | `backend/` | Python 依赖、配置模块和开发入口 |
 | `deploy/` | 数据服务的 Docker Compose 配置与业务初始化 SQL |
-| `deploy/postgres/legacy/` | 历史保险示例 SQL，供参考 |
+| `deploy/postgres/init/` | 运维服务、报价、会话、方案、申请、合同和工单的数据结构与演示数据 |

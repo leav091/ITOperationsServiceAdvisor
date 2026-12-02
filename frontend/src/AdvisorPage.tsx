@@ -394,7 +394,7 @@ export function AdvisorPage({ session, onBack, onSessionExpired, onApplyProduct 
               <div className="chat-empty">
                 <CustomerServiceOutlined />
                 <h1>你好，我是维策智能顾问</h1>
-                <p>告诉我你的年龄、职业、预算和关注的保障类型，我会协助你梳理运维方案。</p>
+                <p>告诉我设备类型、数量、期望的响应时效和预算，我会协助你梳理运维方案。</p>
               </div>
             ) : (
               messages.map((message, index) => (
@@ -936,7 +936,7 @@ const STOP_WORDS = new Set([
   '该款',
   '相关',
   '责任',
-  '保障',
+  '服务',
 ]);
 
 function PlanInterruptCard({

@@ -25,9 +25,9 @@ class DatabaseSettings(EnvSettings):
     """数据库相关设置"""
     host: str = Field(alias="DB_HOST", default="localhost")
     port: int = Field(alias="DB_PORT", default=5432)
-    name: str = Field(alias="DB_NAME", default="insurance")
-    user: str = Field(alias="DB_USER", default="insurance")
-    password: str = Field(alias="DB_PASSWORD", default="insurance123")
+    name: str = Field(alias="DB_NAME", default="it_operations")
+    user: str = Field(alias="DB_USER", default="it_operations")
+    password: str = Field(alias="DB_PASSWORD", default="it_operations_dev")
 
     @computed_field
     @property
@@ -38,7 +38,8 @@ class DatabaseSettings(EnvSettings):
             host=self.host,
             port=self.port,
             username=self.user,
-            password=self.password
+            password=self.password,
+            path=self.name,
         ).encoded_string()
 
 class LLMSettings(EnvSettings):
